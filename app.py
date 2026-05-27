@@ -7,7 +7,6 @@ import pickle
 # ------------------------------------------------
 st.set_page_config(
     page_title="House Price Prediction",
-    page_icon="🏠",
     layout="wide"
 )
 
@@ -26,7 +25,7 @@ model = pickle.load(open("models/DecisionTree_Regressor.pkl", "rb"))
 # Title
 # ------------------------------------------------
 st.markdown(
-    "<h1 class='main-title'>🏠 House Price Prediction App</h1>",
+    "<h1 class='main-title'> House Price Prediction App</h1>",
     unsafe_allow_html=True
 )
 
@@ -34,7 +33,7 @@ st.markdown(
     """
     <div class='info-box'>
     Predict the Market Price of a House
-    using Decision Tree Regression 🚀
+    using Decision Tree Regression 
     </div>
     """,
     unsafe_allow_html=True
@@ -43,7 +42,7 @@ st.markdown(
 # ------------------------------------------------
 # Sidebar
 # ------------------------------------------------
-st.sidebar.header("⚙️ Model Information")
+st.sidebar.header(" Model Information")
 st.sidebar.success("Algorithm : Decision Tree Regressor")
 st.sidebar.success("Hyperparameter Tuning : GridSearchCV")
 st.sidebar.success("Dataset : House Price Dataset")
@@ -51,7 +50,7 @@ st.sidebar.success("Dataset : House Price Dataset")
 # ------------------------------------------------
 # User Inputs
 # ------------------------------------------------
-st.subheader("🧾 Enter House Details")
+st.subheader(" Enter House Details")
 
 col1, col2, col3 = st.columns(3)
 
@@ -72,7 +71,7 @@ with col3:
 # ------------------------------------------------
 # Prediction
 # ------------------------------------------------
-if st.button("🎯 Predict House Price"):
+if st.button(" Predict House Price"):
 
     input_data = np.array([[
         area_sqft,
@@ -90,9 +89,9 @@ if st.button("🎯 Predict House Price"):
     st.markdown(
         f"""
         <div class='prediction-box'>
-            🏡 Estimated House Price
+             Estimated House Price
             <br><br>
-            <span>💰 ${predicted_price:,.0f} USD</span>
+            <span> ${predicted_price:,.0f} USD</span>
             <br><br>
             Based on {area_sqft} sq ft | {bedrooms} Bed | {bathrooms} Bath | {floors} Floor(s)
         </div>
@@ -103,19 +102,19 @@ if st.button("🎯 Predict House Price"):
     # Price range estimate
     lower = predicted_price * 0.92
     upper = predicted_price * 1.08
-    st.info(f"📊 Estimated Price Range: **${lower:,.0f}** — **${upper:,.0f}** USD (±8% market variance)")
+    st.info(f" Estimated Price Range: **${lower:,.0f}** — **${upper:,.0f}** USD (±8% market variance)")
 
 # ------------------------------------------------
 # Feature Descriptions
 # ------------------------------------------------
 st.markdown("---")
-st.subheader("📖 Feature Descriptions")
+st.subheader(" Feature Descriptions")
 
 with st.expander("Area (sq ft)"):
     st.write("Total living area of the house in square feet. Larger area generally means higher price.")
 
 with st.expander("Bedrooms & Bathrooms"):
-    st.write("Number of bedrooms (1–5) and bathrooms (1–3) in the house.")
+    st.write("Number of bedrooms (1-5) and bathrooms (1–3) in the house.")
 
 with st.expander("Floors"):
     st.write("Number of floors in the house (1–3).")
@@ -139,7 +138,7 @@ st.markdown(
     """
     <hr>
     <center>
-    <h4>✨ Built using Streamlit, Scikit-Learn & GridSearchCV ✨</h4>
+    <h4> Built using Streamlit, Scikit-Learn & GridSearchCV </h4>
     </center>
     """,
     unsafe_allow_html=True
